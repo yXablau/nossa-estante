@@ -1,6 +1,7 @@
 package br.com.pedro.nossa_estante.service;
 
 
+import br.com.pedro.nossa_estante.exception.RecursoJaExisteException;
 import br.com.pedro.nossa_estante.model.Usuario;
 import br.com.pedro.nossa_estante.repository.UsuarioRepository;
 
@@ -54,8 +55,9 @@ public class UsuarioServiceTest {
     void testeEmailIgual(){
         when(repository.findByEmail("teste@gmail.com")).thenReturn(Optional.of(new Usuario("Teste","teste@gmail.com","senha321")));
 
-        assertThrows(
-                IllegalArgumentException.class,()->teste.criarUsuario("Teste", "teste@gmail.com", "senha321"));
+        assertThrows(RecursoJaExisteException.class, () ->
+                teste.criarUsuario("Teste", "teste@gmail.com", "senha321")
+        );
         verify(repository, never()).save(any(Usuario.class));
     }
 }

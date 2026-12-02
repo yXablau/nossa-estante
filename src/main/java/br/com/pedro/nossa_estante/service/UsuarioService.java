@@ -1,6 +1,7 @@
 package br.com.pedro.nossa_estante.service;
 
 
+import br.com.pedro.nossa_estante.exception.RecursoJaExisteException;
 import br.com.pedro.nossa_estante.model.Usuario;
 import br.com.pedro.nossa_estante.repository.UsuarioRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -17,7 +18,7 @@ public class UsuarioService {
     }
     public Usuario criarUsuario(String nome, String email, String senha){
         if(repository.findByEmail(email).isPresent())
-            throw new IllegalArgumentException("Email já cadastrado");
+            throw new RecursoJaExisteException("Email já cadastrado");
         String senhaHash = encoder.encode(senha);;
         Usuario usuario = new Usuario(nome, email, senhaHash);
         return repository.save(usuario);
